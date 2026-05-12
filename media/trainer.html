@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="{{STYLE_URI}}" />
+<title>Typing Trainer</title>
+</head>
+<body data-wordlang="{{WORD_LANG}}">
+
+<header>
+  <div class="title">Typing Trainer</div>
+  <div class="status" id="status">
+    <span class="dot" id="dot"></span>
+    <span id="status-text">ожидание сигнала от LLM…</span>
+  </div>
+</header>
+
+<section id="stats">
+  <span>WPM: <b id="stat-wpm">0</b></span>
+  <span>Точность: <b id="stat-acc">100%</b></span>
+  <span>Символов: <b id="stat-chars">0</b></span>
+  <span>Ошибок: <b id="stat-err">0</b></span>
+  <span>Сессий: <b id="stat-sessions">0</b></span>
+</section>
+
+<main id="words">
+  <div id="pause-overlay" class="shown">
+    <strong>Тренажёр на паузе</strong>
+    <span>Жди сигнала «LLM начала генерацию» либо запусти вручную (cmd/ctrl+alt+t).</span>
+  </div>
+  <div id="words-inner"></div>
+</main>
+
+<footer>
+  <span class="hint">Старт: <kbd>cmd/ctrl+alt+t</kbd> · Стоп: <kbd>cmd/ctrl+alt+y</kbd> · Toggle: <kbd>cmd/ctrl+alt+u</kbd></span>
+  <span class="hint" id="reason"></span>
+</footer>
+
+<input id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+
+<script src="{{SCRIPT_URI}}"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "name": "typing-while-llm-thinks",
+  "displayName": "Typing While LLM Thinks",
+  "description": "Train touch typing while your LLM (Claude Code, Copilot, Cursor) is generating. Auto-focus jumps back to chat/terminal when the answer arrives.",
+  "version": "0.1.0",
+  "publisher": "antonkovalev",
+  "license": "MIT",
+  "author": { "name": "Anton Kovalev" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KovalevAnton/typing-while-llm-thinks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KovalevAnton/typing-while-llm-thinks/issues"
+  },
+  "homepage": "https://github.com/KovalevAnton/typing-while-llm-thinks#readme",
+  "keywords": [
+    "claude",
+    "claude code",
+    "copilot",
+    "llm",
+    "typing",
+    "touch typing",
+    "trainer",
+    "productivity",
+    "hooks"
+  ],
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other", "Education"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "typingTrainer.openPanel",
+        "title": "Typing Trainer: Open Panel",
+        "category": "Typing Trainer"
+      },
+      {
+        "command": "typingTrainer.start",
+        "title": "Typing Trainer: Start (LLM is thinking)",
+        "category": "Typing Trainer"
+      },
+      {
+        "command": "typingTrainer.stop",
+        "title": "Typing Trainer: Stop (LLM replied)",
+        "category": "Typing Trainer"
+      },
+      {
+        "command": "typingTrainer.toggle",
+        "title": "Typing Trainer: Toggle",
+        "category": "Typing Trainer"
+      }
+    ],
+    "keybindings": [
+      { "command": "typingTrainer.start",  "key": "ctrl+alt+t", "mac": "cmd+alt+t" },
+      { "command": "typingTrainer.stop",   "key": "ctrl+alt+y", "mac": "cmd+alt+y" },
+      { "command": "typingTrainer.toggle", "key": "ctrl+alt+u", "mac": "cmd+alt+u" }
+    ],
+    "configuration": {
+      "title": "Typing While LLM Thinks",
+      "properties": {
+        "typingTrainer.httpPort": {
+          "type": "number",
+          "default": 9785,
+          "description": "Local HTTP port for receiving signals from Claude Code hooks (POST /llm/start, /llm/stop, /llm/notify)."
+        },
+        "typingTrainer.enableHttpServer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the local HTTP server that listens for LLM start/stop signals. Disable if you only want to use manual keybindings."
+        },
+        "typingTrainer.refocusOnStop": {
+          "type": "string",
+          "enum": ["terminal", "editor", "none"],
+          "default": "terminal",
+          "description": "What to focus when the LLM replies. 'terminal' is best for Claude Code; 'editor' returns to the code; 'none' leaves focus on the trainer."
+        },
+        "typingTrainer.wordLanguage": {
+          "type": "string",
+          "enum": ["mixed", "ru", "en", "code"],
+          "default": "mixed",
+          "description": "Word bank language for the trainer."
+        }
+      }
+    }
+  }
+}
